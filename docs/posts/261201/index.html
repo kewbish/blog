@@ -1,0 +1,162 @@
+<!doctypehtml><html lang=en><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Another Advent CAPlendar</title><meta name=description content="On formal methods festivities."><meta property=og:title content="Another Advent CAPlendar"><meta property=og:description content="On formal methods festivities."><meta property=og:url content="https://kewbi.sh/blog/posts/261201/"><meta property=twitter:title content="Another Advent CAPlendar"><meta property=twitter:description content="On formal methods festivities."><link rel=icon href=https://kewbi.sh/small-logo.png><link
+  rel="preload"
+  as="text/woff2"
+  href="https://kewbi.sh/fonts/playfair-display-v30-latin-italic.woff2"
+/>
+<link
+  rel="preload"
+  as="text/woff2"
+  href="https://kewbi.sh/fonts/playfair-display-v30-latin-700.woff2"
+/>
+<link
+  rel="preload"
+  as="text/woff2"
+  href="https://kewbi.sh/fonts/source-sans-3-v8-latin-regular.woff2"
+/>
+<link rel=stylesheet href=https://kewbi.sh/css/main.css><link rel=stylesheet href=https://kewbi.sh/blog/css/main.css><body class="page page-padding"><main class="main b-post-main"><p><a href=https://kewbi.sh/blog/posts >‹ go back</a><div class=b-post><h1 class=display-title>Another Advent CAPlendar.</h1><p style=text-indent:0>Published 01 December 2026 at <a href='https://kewbi.sh/blog/posts/261201/'>Yours, Kewbish</a>.  970 words. Subscribe via <a href='https://kewbi.sh/blog/index.xml'>RSS</a>.<hr><div class=b-writing><h2 id="introduction">Introduction</h2>
+<p>Last Christmas, I gave you not my heart, but a whirlwind series of paper summaries and exploratory notes that I called my <a href="https://kewbi.sh/blog/posts/251201/">Advent CAPlendar</a>. Throughout December, I made my way through <a href="https://kewbi.sh/blog/posts/251201/#day-12-Paxos">classic distributed systems</a>, <a href="https://kewbi.sh/blog/posts/251201/#day-19-Temporal">looked at startups I&rsquo;d heard of via work</a>, and <a href="https://kewbi.sh/blog/posts/251201/#day-25-My-Research">did some self-promotion</a>, among other pedagogical perusals.</p>
+<p>The CAPlendar name last year was a play on words on the <a href="https://en.wikipedia.org/wiki/CAP_theorem">CAP theorem</a>, given its distributed systems focus. This year, CAP stands for &ldquo;Correctness And Proofs&rdquo;, and the calendar&rsquo;ll be centred around formal methods readings. I spent my last term in undergrad working on a <a href="https://github.com/specula-org/Specula-Paper">research project</a> around automating formal verification with AI, and since then have been interested in progress in this regard, particularly with more &ldquo;practical&rdquo; frameworks like TLA+. Like last year, I realized this year that while I find the field quite compelling and like working in it, I didn&rsquo;t really know much about it, outside of a very narrow scope of frameworks that I&rsquo;d used in specific projects (vanilla TLA+ with TLC). I decided to tackle this by undertaking another Advent series to broaden my horizons on other tooling and approaches.</p>
+<p>This post is my 2026 Advent CAPlendar. Each day, this page&rsquo;ll be updated with a new writeup, and you&rsquo;ll find the list of topics below. Have a lovely holiday season, and enjoy!</p>
+
+<br/>
+
+<p style="font-size: 30px;font-family:'Playfair Display';text-align:center;font-style:italic">2026 Advent CAPlendar</p>
+<div class="flex" style="border-radius: 8px;background-color: var(--sub-colour);margin-bottom:1rem">
+<div id="calendar-grid">
+<div class="date-blocker"></div>
+<div class="date-blocker"></div>
+</div>
+</div>
+
+<style>
+#calendar-grid {
+display: grid;
+grid-template-columns: repeat(7, minmax(0, 1fr));
+grid-template-rows: repeat(4, minmax(0, 1fr));
+gap: 8px;
+padding: 12px;
+}
+.date-blocker {
+opacity: 0;
+}
+.date {
+grid-column: auto !important;
+font-size: 18px;
+padding: 0.5rem;
+position: relative;
+cursor: pointer;
+ flex: 1;
+  min-height: 0;
+  overflow: auto;
+  align-self: stretch;
+}
+@media (max-width: 1500px) {
+.date {
+font-size: 16px;
+}
+}
+@media (max-width: 1370px) {
+.date-blocker {
+display: none;
+}
+#calendar-grid {
+grid-template-columns: 1fr;
+grid-template-rows: repeat(auto-fit, minmax(0, 1fr));
+}
+.date {
+font-size: 18px;
+}
+}
+.date p {
+line-height: normal !important;
+margin-bottom: auto !important;
+text-indent: 0 !important;
+}
+.date > .date-number{
+position: absolute;
+top: .5rem;
+right: .5rem;
+font-size: 14px;
+}
+.date-mystery {
+background: hsl(from var(--dark-accent-colour) h s l / 0.5);
+color: var(--muted-accent-colour);
+cursor: not-allowed !important;
+}
+a.date {
+display: block;
+}
+.date-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  a {
+	display: flex;
+  flex-direction: column;
+  flex: 1;
+  }
+}
+</style>
+
+
+<h2 id="day-1-Hoare-Logic">1. What&rsquo;d You Call Me?</h2>
+<p>To commence this year&rsquo;s reading shenanigans, I wanted to start at the roots of formalism and verification. As I&rsquo;ve been poking around into more proof ecosystems, I&rsquo;ve kept seeing references to [Hoare logic] as the original bedrock for modern formal thinking. This Wikipedia link wasn&rsquo;t particularly elucidating, so I thought I&rsquo;d take a look at the paper for myself, and kick this series off with some Ho-Ho-Hoare holiday energy.</p>
+<p>It&rsquo;s a short paper, which I wasn&rsquo;t expecting, and written quite clearly. Starting from some basic math axioms, Hoare shows how we might be able to translate them to usage in a computing context: for instance, there are different ways to handle arithmetic overflows (e.g., simply disallowing it, saturation arithmetic, modulo arithmetic) and thus different formal axioms that one might define and use. Hoare also defines this funky notation <code>P{Q}R</code> to mean that if a program <code>Q</code>&rsquo;s preconditions <code>P</code> hold, the conditions <code>R</code> on the output will also hold. The rest of the paper covers rules based on <code>P{Q}R</code> statements, like that if <code>R</code> implies <code>S</code>, <code>P{Q}S</code> also holds. Gradually, the rules approach programming concepts we&rsquo;d more easily recognize in production code: for instance, a <code>while A do B</code> loop gives the rule that if <code>P</code> holds, and <code>A{B}P</code> also is proven, then <code>P{while A do B}~A ^ P</code>, which means that at the end of the while loop, <code>A</code> will be false (given that the while loop exited) and <code>P</code> will still hold (because it held at the beginning and we&rsquo;ve proven via <code>A{B}P</code> that the action <code>B</code> doesn&rsquo;t affect <code>P</code>). With these building blocks, it starts to become clear how we could use this to deductively verify program postconditions for composite statements, like the example in the paper of using a while loop to compute a division&rsquo;s quotient and remainder. The proofs this framework produces are a bit tedious and verbose, but they&rsquo;re straightforward to read, just applying a rule at a time. I could reasonably see how I could start implementing my own verifier from this.</p>
+<p>It&rsquo;s nothing all that special or difficult to understand. I could easily follow with my limited background of a few chapters of propositional logic in first-year university. This seems like one of those papers that was groundbreaking at the time for putting a name and framework together for others to build on, but in retrospect-from-the-future, that now seems quite obvious — though this is usually the mark of a good paper.</p>
+<p>The paper leaves a lot of future work (e.g., recursion, <code>goto</code>s) to the reader, but besides the (incomplete) formalism another really interesting aspect of this paper was the historical context and predictions Hoare sketched out for the field. I found Section 5, &ldquo;Proofs of Program Correctness&rdquo;, very prescient of how formal methods has turned out, some fifty years on.</p>
+<blockquote>
+<p>When the correctness of a program, its compiler, and the hardware of the computer have all been established with mathematical certainty, it will be possible to place great reliance on the results of the program, and predict their properties with a confidence limited only by the reliability of the electronics.</p>
+</blockquote>
+<p>Now we have tools like <a href="https://verus-lang.github.io/verus/guide/">Verus</a> and <a href="https://github.com/viperproject/prusti-dev">Prusti</a> for language-level verification, <a href="https://github.com/awesomo4000/awesome-provable">many different program verification ecosystems</a>, initiatives like <a href="https://compcert.org/">CompCert</a> for the compiler, projects like <a href="https://sel4.systems/">seL4</a> for even lower down the stack, and chip verification languages like Verilog or plain Lean in use today. Hoare touted the reliability, self-documentation, and portability benefits of verification people reference today, and it&rsquo;s not like we&rsquo;ve come up with fundamentally new positives to draw. He even predicted the adoption of language specs — for example, ANSI C and the idea of precisely defining undefined behaviour — and how the axioms and rules could capture these.</p>
+<p>It&rsquo;s funny that the field is still battling some of the same concerns that Hoare called out, particularly the bemoaning of manual costs. Hoare wanted program correctness to be:</p>
+<blockquote>
+<p>[…] not only a theoretical pursuit, followed in the interests of academic respectability, but a serious recommendation for the reduction of the costs associated with programming error […]</p>
+</blockquote>
+<p>LLMs can help, but to me we&rsquo;re still very much in the phase where investing in formal methods is left to the big labs who can afford the academic respectability.</p>
+<p>This was a quick, pithy read that set the scene well for my formal-heavy list, and I&rsquo;ve found a goldmine of banger quotes for any future presentations on formal methods that I do. Certainly a worthwhile first stop.</p>
+
+
+<script>
+for (let i = 1; i <= 25; i++) {
+	const posts = document.querySelectorAll(`[id^=day-${i}]`);
+	let isMystery = false;
+	let title = "";
+	let id = "";
+	if (posts.length == 0) {
+		isMystery = true;
+		title = "—";
+	} else {
+		const post = posts[0];
+		id = post.id;
+		title = post.id.replace(`day-${i}-`, '').replaceAll("-", ' ', );
+	}
+	const element = document.createElement("div");
+	element.classList.add("date");
+	element.classList.add("grid-element");
+	if (isMystery) {
+		element.classList.add("date-mystery");
+	}
+	const number = document.createElement("p");
+	number.classList.add("date-number")
+	number.textContent = i;
+	element.appendChild(number);
+	const titleEl = document.createElement("p");
+	titleEl.textContent = title;
+	element.appendChild(titleEl);
+	const parentWrapper = document.createElement("div");
+	parentWrapper.classList.add("date-wrapper");
+	if (!isMystery) {
+		const wrapper = document.createElement("a");
+		wrapper.href = "#" + id;
+		wrapper.appendChild(element);
+		parentWrapper.appendChild(wrapper);
+		document.getElementById("calendar-grid").appendChild(parentWrapper);
+	} else {
+		parentWrapper.appendChild(element);
+		document.getElementById("calendar-grid").appendChild(parentWrapper);
+	}
+}
+</script>
+
+
+</div><br></div><p><a href=https://kewbi.sh/blog/posts >‹ go back</a></main><script data-goatcounter="https://yours-kewbish.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
